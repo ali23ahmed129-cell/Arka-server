@@ -1,14 +1,13 @@
 {
   "name": "arka-server",
-  "version": "1.0.0",
-  "description": "Room + relay server for Arka Boxing (WebSocket)",
-  "main": "server.js",
+  "version": "2.0.0",
+  "description": "Room + relay server for Arka Boxing (Cloudflare Workers + Durable Objects; optional Node version in server.js)",
   "scripts": {
-    "start": "node server.js",
-    "dev": "DEV=1 node server.js",
-    "test": "DEV=1 node test.js"
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --var DEV:1",
+    "start": "node server.js"
   },
-  "engines": { "node": ">=18" },
   "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "wrangler": "^4.0.0" },
   "license": "MIT"
 }

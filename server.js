@@ -166,7 +166,7 @@ function handleControl(ws, m) {
   }
 }
 
-wss.on('connection', ws => {
+wss.on('connection', (ws, req) => {
   ws.isAlive = true; ws.room = null; ws.role = null; ws.tokens = RATE_BURST; ws.tAt = Date.now(); ws.bad = 0;
   ws.on('pong', () => { ws.isAlive = true; });
   ws.on('message', (data, isBinary) => {
@@ -195,6 +195,11 @@ wss.on('connection', ws => {
   });
   ws.on('close', () => playerDropped(ws));
   ws.on('error', () => {});
+  // the game connects with  /?m=create | /?m=join&code=X | /?m=resume&code=X&token=Y  (same as sending the message)
+  try {
+    const q = new URL(req.url, 'http://x').searchParams, mode = q.get('m');
+    if (mode === 'create' || mode === 'join' || mode === 'resume') handleControl(ws, { c: mode, code: q.get('code') || '', token: q.get('token') || '' });
+  } catch (e) { /* ignore */ }
 });
 
 // keep-alive for dead sockets + cleanup of old lobbies and limiter memory
